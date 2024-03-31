@@ -66,7 +66,7 @@ const md2html = ({ theme, inputPath, outputPath }) => {
   for (let i = 0; i < fileList.length; i++) {
     const item = fileList[i]
     const templateHtml = fs.readFileSync('./html-component/index.html')
-    const htmlName = item.name.replace('.txt', '')
+    const htmlName = item.name.replace('.md', '')
     const contextData = {
       title: htmlName,
       mdHtml: marked(fs.readFileSync(item.path, 'utf-8')),
@@ -84,7 +84,7 @@ const md2html = ({ theme, inputPath, outputPath }) => {
 
 md2html({
   theme: 'theme1',
-  inputPath: path.resolve(__dirname, './txt'),
+  inputPath: path.resolve(__dirname, './md'),
   outputPath: path.resolve(__dirname, './output')
 })
 
