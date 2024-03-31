@@ -5,7 +5,7 @@ const vm = require('vm')
 const { marked } = require('marked')
 const { generateIndexHtml } = require('./generate')
 const deleteFolderRecursive = require('./delete')
-const copypdf = require('./copypdf')
+// const copypdf = require('./copypdf')
 const SparkMD5 = require('spark-md5')
 
 deleteFolderRecursive('./output')
@@ -66,7 +66,7 @@ const md2html = ({ theme, inputPath, outputPath }) => {
   for (let i = 0; i < fileList.length; i++) {
     const item = fileList[i]
     const templateHtml = fs.readFileSync('./html-component/index.html')
-    const htmlName = item.name.replace('.md', '')
+    const htmlName = item.name.replace('.txt', '')
     const contextData = {
       title: htmlName,
       mdHtml: marked(fs.readFileSync(item.path, 'utf-8')),
@@ -79,12 +79,12 @@ const md2html = ({ theme, inputPath, outputPath }) => {
   }
 }
 
-// pdf全copy一份到output
-copypdf()
+// // pdf全copy一份到output
+// copypdf()
 
 md2html({
   theme: 'theme1',
-  inputPath: path.resolve(__dirname, './md'),
+  inputPath: path.resolve(__dirname, './txt'),
   outputPath: path.resolve(__dirname, './output')
 })
 
