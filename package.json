@@ -5,8 +5,7 @@
   "main": "md2html.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "go": "node md2html.js",
-    "clean": "rimraf node_modules"
+    "go": "node md2html.js"
   },
   "author": "",
   "license": "ISC",
